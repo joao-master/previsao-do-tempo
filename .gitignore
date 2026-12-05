@@ -1,0 +1,9 @@
+# Sistema / editor
+.DS_Store
+Thumbs.db
+
+# Dependências (não há nenhuma neste projeto, mas fica o padrão)
+node_modules/
+
+# Nunca subir chaves de API — este projeto nem precisa de uma (Open-Meteo é sem chave).
+.env

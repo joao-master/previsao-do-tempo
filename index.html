@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Previsão do Tempo 2.0</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>🌤️ Previsão do Tempo 2.0</h1>
+    <p class="subtitle">Digite uma cidade e veja o clima agora — dados reais da API gratuita Open-Meteo, sem precisar de chave.</p>
+
+    <form id="search-form" class="search">
+      <label for="city-input">Cidade</label>
+      <input id="city-input" type="text" placeholder="Ex.: Cidade Ocidental, Goiânia, São Paulo" autocomplete="off">
+      <button type="submit" id="search-button">Buscar</button>
+    </form>
+
+    <!-- Sugestões quando há mais de uma cidade com o mesmo nome -->
+    <ul id="suggestions" class="suggestions" hidden></ul>
+
+    <!-- Mensagens de erro: cidade vazia, não encontrada ou sem internet -->
+    <p id="error-message" class="error" role="alert" hidden></p>
+    <p id="loading" class="loading" hidden>Buscando previsão…</p>
+
+    <!-- Resultado da previsão -->
+    <section id="weather-result" class="card" hidden>
+      <h2 id="city-name">—</h2>
+      <p id="weather-condition" class="condition">—</p>
+      <p class="temperature"><span id="temperature">—</span> °C</p>
+      <ul class="details">
+        <li>Sensação térmica: <strong id="feels-like">—</strong></li>
+        <li>Umidade: <strong id="humidity">—</strong></li>
+        <li>Vento: <strong id="wind">—</strong></li>
+        <li>Atualizado às: <strong id="updated-at">—</strong></li>
+      </ul>
+      <button id="save-favorite" type="button">⭐ Salvar nos favoritos</button>
+    </section>
+
+    <!-- Cidades favoritas, salvas no navegador (localStorage) -->
+    <section class="favorites">
+      <h2>Favoritos</h2>
+      <ul id="favorites-list" class="favorites-list"></ul>
+      <p id="no-favorites" class="muted">Nenhuma cidade favorita ainda. Busque uma cidade e toque em “Salvar nos favoritos”.</p>
+    </section>
+
+    <footer class="muted">Dados de clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0).</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
