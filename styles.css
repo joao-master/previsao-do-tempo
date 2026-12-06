@@ -1,13 +1,15 @@
-/* Previsão do Tempo 2.0 — CSS simples, sem framework. */
+/* Previsão do Tempo 2.0 — visual igual ao da capa: céu azul, cartão branco. */
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
+  background: linear-gradient(180deg, #1558b0 0%, #2f7fd6 45%, #7ec3f2 75%, #cfeefb 100%);
+  background-attachment: fixed;
+  color: #0f2a52;
   line-height: 1.5;
+  min-height: 100vh;
 }
 
 .container {
@@ -16,8 +18,13 @@ body {
   padding: 2rem 1rem 3rem;
 }
 
-h1 { margin-bottom: 0.25rem; }
-.subtitle { color: #94a3b8; margin-top: 0; }
+h1 {
+  margin-bottom: 0.25rem;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(8, 47, 108, 0.35);
+}
+
+.subtitle { color: #dbeafe; margin-top: 0; }
 
 .search {
   display: flex;
@@ -37,36 +44,40 @@ h1 { margin-bottom: 0.25rem; }
 .search input {
   flex: 1;
   min-width: 200px;
-  padding: 0.7rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  background: #1e293b;
-  color: #f1f5f9;
+  padding: 0.85rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  background: #fff;
+  color: #0f2a52;
   font-size: 1rem;
+  box-shadow: 0 4px 16px rgba(8, 47, 108, 0.25);
 }
 
 .search input::placeholder { color: #64748b; }
 
 button {
-  padding: 0.7rem 1.1rem;
+  padding: 0.85rem 1.3rem;
   border: none;
-  border-radius: 8px;
-  background: #0284c7;
-  color: #fff;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0f2a52;
   font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 4px 16px rgba(8, 47, 108, 0.25);
 }
 
-button:hover { background: #0369a1; }
+button:hover { background: #eab308; }
 
 .suggestions {
   list-style: none;
   margin: 0.25rem 0 0;
   padding: 0;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 8px;
+  background: #fff;
+  border: none;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(8, 47, 108, 0.25);
 }
 
 .suggestions li {
@@ -74,46 +85,66 @@ button:hover { background: #0369a1; }
   cursor: pointer;
 }
 
-.suggestions li:hover { background: #334155; }
+.suggestions li:hover { background: #dbeafe; }
 
 .error {
-  background: #7f1d1d;
-  border: 1px solid #b91c1c;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
   padding: 0.7rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
-.loading { color: #94a3b8; }
+.loading { color: #fff; }
 
 .card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 1.25rem;
+  background: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 1.5rem;
   margin-top: 1rem;
   text-align: center;
+  box-shadow: 0 12px 32px rgba(8, 47, 108, 0.3);
 }
 
-.card h2 { margin: 0; }
+.card h2 { margin: 0; color: #0b3d91; }
 
-.condition { color: #94a3b8; margin: 0.25rem 0 0; }
+.condition { color: #475569; margin: 0.25rem 0 0; }
 
 .temperature {
-  font-size: 3rem;
-  font-weight: 700;
+  font-size: 3.5rem;
+  font-weight: 800;
   margin: 0.5rem 0;
+  color: #0b3d91;
 }
 
 .details {
   list-style: none;
   padding: 0;
   margin: 0 0 1rem;
-  display: grid;
-  gap: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
+.details li {
+  background: #dbeafe;
+  color: #1e3a8a;
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.card button {
+  background: #2563eb;
+  color: #fff;
+}
+
+.card button:hover { background: #1d4ed8; }
+
 .favorites { margin-top: 2rem; }
-.favorites h2 { font-size: 1.1rem; }
+.favorites h2 { font-size: 1.1rem; color: #fff; }
 
 .favorites-list {
   list-style: none;
@@ -128,15 +159,16 @@ button:hover { background: #0369a1; }
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
   border-radius: 999px;
   padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+  box-shadow: 0 4px 12px rgba(8, 47, 108, 0.2);
 }
 
-.favorites-list button { padding: 0.25rem 0.6rem; font-size: 0.85rem; }
-.favorites-list .remove { background: transparent; border: 1px solid #475569; }
+.favorites-list button { padding: 0.25rem 0.6rem; font-size: 0.85rem; box-shadow: none; }
+.favorites-list .remove { background: transparent; border: 1px solid #94a3b8; color: #334155; }
 
-.muted { color: #94a3b8; font-size: 0.9rem; }
+.muted { color: #e0f2fe; font-size: 0.9rem; }
 footer { margin-top: 2rem; }
-footer a { color: #38bdf8; }
+footer a { color: #fff; }
